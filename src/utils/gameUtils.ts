@@ -5,8 +5,8 @@ export function applyMove(board: SquareValue[], position: number, turn: SquareVa
   return board.map((square, pos) => pos === position ? turn : square)
 }
 
-export function checkForWinner(board: SquareValue[]): boolean {
-  return WINNING_COMBINATIONS.some(([a, b, c]) =>
+export function checkForWinner(board: SquareValue[]): number[] | null {
+  return WINNING_COMBINATIONS.find(([a, b, c]) =>
     board[a] !== null && board[a] === board[b] && board[b] === board[c]
-  )
+  ) ?? null
 }
